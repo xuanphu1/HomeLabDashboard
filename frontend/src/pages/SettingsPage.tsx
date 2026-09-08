@@ -29,14 +29,27 @@ export const SettingsPage = () => {
     }
 
     return (
-        <Box width={'100%'} sx={styles.center}>
+        <Box 
+            width={'100%'} 
+            sx={{ 
+                ...styles.center, 
+                minHeight: '100vh', 
+                py: 4,
+                position: 'fixed',
+                top: 0,
+                left: 0,
+                zIndex: 1300,
+                backgroundColor: 'rgba(0,0,0,0.7)',
+                overflowY: 'auto'
+            }} 
+            onClick={() => navigate('/')}
+        >
             <Box sx={{
                 width: '95%',
                 maxWidth: '1200px',
                 minHeight: '600px',
                 borderRadius: 2,
-                mb: 4
-            }} component={Paper}>
+            }} component={Paper} onClick={(e) => e.stopPropagation()}>
                 <SettingsForm />
             </Box>
         </Box>

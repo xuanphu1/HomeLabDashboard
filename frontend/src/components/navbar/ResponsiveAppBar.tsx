@@ -784,21 +784,18 @@ export const ResponsiveAppBar = ({ children }: Props) => {
                                                         />
                                                     </ListItemButton>
                                                 </ListItem>
-
-                                                {/* Logout Button */}
                                                 <ListItem disablePadding>
-                                                    <ListItemButton onClick={() => {handleCloseDrawer(); handleLogout();}}>
+                                                    <ListItemButton onClick={handleLogout}>
                                                         <ListItemIcon>
-                                                            <FaArrowRightFromBracket style={{ color: theme.palette.text.primary, fontSize: 22 }} />
+                                                            <FaArrowRightFromBracket style={{ color: theme.palette.text.primary, fontSize: 22 }}/>
                                                         </ListItemIcon>
-                                                        <ListItemText primary='Logout' />
+                                                        <ListItemText primary={'Logout'} />
                                                     </ListItemButton>
                                                 </ListItem>
                                             </>
                                         ) : (
-                                            // Login Button for Non-Logged in Users
                                             <ListItem disablePadding>
-                                                <ListItemButton onClick={() => {handleCloseDrawer(); setEditMode(false); handleLogin();}}>
+                                                <ListItemButton onClick={handleLogin}>
                                                     <ListItemIcon>
                                                         <FaUser style={{ color: theme.palette.text.primary, fontSize: 22 }}/>
                                                     </ListItemIcon>

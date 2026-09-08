@@ -23,6 +23,9 @@ import { transmissionRoute } from './transmission.route';
 import { uploadsRoute } from './uploads.route';
 import { weatherRoute } from './weather.route';
 import { widgetsRoute } from './widgets.route';
+import { powerRouter } from './power.route';
+import { httpControlRouter } from './http-control.route';
+import { wsDevicesRouter } from './ws-devices.route';
 import {
     apiLimiter,
     authLimiter,
@@ -94,6 +97,15 @@ router.use('/sonarr', apiLimiter, sonarrRoute);
 
 // Radarr routes
 router.use('/radarr', apiLimiter, radarrRoute);
+
+// Power monitor proxy route
+router.use('/power-monitor', apiLimiter, powerRouter);
+
+// HTTP Control proxy route
+router.use('/http-control', apiLimiter, httpControlRouter);
+
+// WebSocket Devices API route
+router.use('/ws-devices', apiLimiter, wsDevicesRouter);
 
 router.use('/auth', authLimiter, authRoute);
 

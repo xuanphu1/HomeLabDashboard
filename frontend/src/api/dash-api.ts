@@ -628,6 +628,115 @@ export class DashApi {
         }
     }
 
+    public static async fetchPowerData(apiUrl: string, apiToken?: string): Promise<any> {
+        try {
+            const res = await axios.post(`${BACKEND_URL}/api/power-monitor/fetch`, {
+                apiUrl,
+                apiToken
+            }, {
+                withCredentials: true,
+                timeout: 10000
+            });
+            return res.data?.data;
+        } catch (error) {
+            console.error('Failed to fetch power data:', error);
+            return null;
+        }
+    }
+
+    public static async fetchHttpControlStatus(apiUrl: string, apiToken?: string): Promise<any> {
+        try {
+            const res = await axios.post(`${BACKEND_URL}/api/http-control/fetch`, {
+                apiUrl,
+                apiToken
+            }, {
+                withCredentials: true,
+                timeout: 10000
+            });
+            return res.data?.data;
+        } catch (error) {
+            console.error('Failed to fetch HTTP control status:', error);
+            return null;
+        }
+    }
+
+    public static async executeHttpControlAction(apiUrl: string, payload: any, apiToken?: string): Promise<any> {
+        try {
+            const res = await axios.post(`${BACKEND_URL}/api/http-control/execute`, {
+                apiUrl,
+                apiToken,
+                payload
+            }, {
+                withCredentials: true,
+                timeout: 10000
+            });
+            return res.data?.data;
+        } catch (error) {
+            console.error('Failed to execute HTTP control action:', error);
+            return null;
+        }
+    }
+
+    public static async fetchWsDevicesList(): Promise<any[]> {
+        try {
+            const res = await axios.get(`${BACKEND_URL}/api/ws-devices/list`, {
+                withCredentials: true,
+                timeout: 5000
+            });
+            return res.data?.devices || [];
+        } catch (error) {
+            console.error('Failed to fetch WS devices list:', error);
+            return [];
+        }
+    }
+
+    public static async fetchWsDeviceStatus(deviceId: string): Promise<any> {
+        try {
+            const res = await axios.get(`${BACKEND_URL}/api/ws-devices/${deviceId}`, {
+                withCredentials: true,
+                timeout: 5000
+            });
+            return res.data?.device || null;
+        } catch (error) {
+            console.error(`Failed to fetch WS device status for ${deviceId}:`, error);
+            return null;
+        }
+    }
+
+    public static async executeWsDeviceControl(deviceId: string, channel: string, state: boolean): Promise<boolean> {
+        try {
+            const res = await axios.post(`${BACKEND_URL}/api/ws-devices/control`, {
+                deviceId,
+                channel,
+                state
+            }, {
+                withCredentials: true,
+                timeout: 5000
+            });
+            return res.status === 200;
+        } catch (error) {
+            console.error(`Failed to execute WS control for ${deviceId}/${channel}:`, error);
+            return false;
+        }
+    }
+
+    public static async executeWsDeviceTimer(deviceId: string, channel: string, minutes: number): Promise<boolean> {
+        try {
+            const res = await axios.post(`${BACKEND_URL}/api/ws-devices/timer`, {
+                deviceId,
+                channel,
+                minutes
+            }, {
+                withCredentials: true,
+                timeout: 5000
+            });
+            return res.status === 200;
+        } catch (error) {
+            console.error(`Failed to execute WS timer for ${deviceId}/${channel}:`, error);
+            return false;
+        }
+    }
+
     public static async uploadBackgroundImage(file: File): Promise<UploadImageResponse | null> {
         try {
             const formData = new FormData();
@@ -758,7 +867,6 @@ export class DashApi {
         }
     }
 
-    // Check if any users exist (for first-time setup)
     public static async checkIfUsersExist(): Promise<boolean> {
         try {
             const res = await axios.get(`${BACKEND_URL}/api/auth/check-users`);
@@ -766,7 +874,7 @@ export class DashApi {
         } catch (error) {
             console.error('Error checking users:', error);
             // Assume users exist if there's an error to prevent unauthorized access
-            return false;
+            return true;
         }
     }
 

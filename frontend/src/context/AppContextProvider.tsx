@@ -331,56 +331,39 @@ export const AppContextProvider = ({ children }: Props) => {
 
     // Check if user is logged in based on cookies
     const checkLoginStatus = async () => {
-
         try {
-            // HTTP-only cookies won't show in document.cookie
-            // Use the backend endpoint to check cookies
-            const cookies = await DashApi.checkCookies();
-
-            // Check if access_token cookie exists from the server response
-            const hasAccessToken = cookies && cookies.hasAccessToken;
-
-            if (hasAccessToken) {
-                // If we have an access token, try to use it
-                try {
-                    // Check if user is admin to verify token is still valid
-                    const isAdminRes = await DashApi.checkIsAdmin();
-                    const storedUsername = localStorage.getItem('username');
-                    setUsername(storedUsername);
-                    setIsAdmin(isAdminRes);
+            const hasCookies = await DashApi.checkCookies();
+            if (hasCookies && (hasCookies.hasAccessToken || hasCookies.hasRefreshToken)) {
+                // If we have tokens, let's verify they're valid
+                const result = await DashApi.refreshToken();
+                if (result.success) {
                     setIsLoggedIn(true);
-                } catch (error) {
-                    console.error('Access token validation failed:', error);
-                    // Try to refresh the token
-                    await refreshTokenAndValidate();
+                    setIsAdmin(result.isAdmin || false);
+                    setUsername(localStorage.getItem('username') || 'user');
+                    return;
                 }
-            } else {
-                // No access token, but we might have a refresh token
-                // Server-side token refresh attempt
-                await refreshTokenAndValidate();
             }
+            
+            // Not logged in or tokens invalid
+            setIsLoggedIn(false);
+            setIsAdmin(false);
+            setUsername(null);
         } catch (error) {
             console.error('Error checking login status:', error);
             setIsLoggedIn(false);
-            setUsername(null);
             setIsAdmin(false);
+            setUsername(null);
         }
     };
 
     // Helper function to refresh token and validate login
     const refreshTokenAndValidate = async () => {
         try {
-            // Try to refresh the token
-            const refreshResult = await DashApi.refreshToken();
-
-            if (refreshResult.success) {
-                // If token refreshed successfully, get the stored username
-                const storedUsername = localStorage.getItem('username');
-
-                // Update state based on new token, using isAdmin from refresh response
-                setUsername(storedUsername);
-                setIsAdmin(refreshResult.isAdmin || false);
+            const result = await DashApi.refreshToken();
+            if (result.success) {
                 setIsLoggedIn(true);
+                setIsAdmin(result.isAdmin || false);
+                setUsername(localStorage.getItem('username') || 'user');
 
                 // Refresh dashboard to load admin-only items if user is admin
                 // Use a small delay to ensure state updates have completed
@@ -392,24 +375,15 @@ export const AppContextProvider = ({ children }: Props) => {
                     }
                 }, 100);
             } else {
-                // If refresh failed, user is not logged in
                 setIsLoggedIn(false);
-                setUsername(null);
                 setIsAdmin(false);
-                // Turn off edit mode if it was active
-                if (editMode) {
-                    setEditMode(false);
-                }
+                setUsername(null);
             }
         } catch (error) {
             console.error('Error during token refresh:', error);
             setIsLoggedIn(false);
-            setUsername(null);
             setIsAdmin(false);
-            // Turn off edit mode if it was active
-            if (editMode) {
-                setEditMode(false);
-            }
+            setUsername(null);
         }
     };
 

@@ -160,7 +160,8 @@ export const DiskMonitorWidget = ({ config, editMode }: DiskMonitorWidgetProps) 
         return (
             <Box
                 sx={{
-                    p: 1,
+                    p: 1.5,
+                    mb: 0.5,
                     borderRadius: 1,
                     backgroundColor: 'rgba(255, 255, 255, 0.05)',
                     border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -176,14 +177,14 @@ export const DiskMonitorWidget = ({ config, editMode }: DiskMonitorWidgetProps) 
                     <Box sx={{ display: 'flex', alignItems: 'center', flex: 1, minWidth: 0 }}>
                         {showIcons && (
                             <Box sx={{ mr: 1, display: 'flex', alignItems: 'center' }}>
-                                <FaHdd size={16} color='white' />
+                                <FaHdd size={20} color='white' />
                             </Box>
                         )}
                         <Box sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 1 }}>
                             <Typography
                                 variant='subtitle2'
                                 sx={{
-                                    fontSize: '0.7rem',
+                                    fontSize: '0.9rem',
                                     fontWeight: 600,
                                     color: 'white',
                                     overflow: 'hidden',
@@ -214,7 +215,7 @@ export const DiskMonitorWidget = ({ config, editMode }: DiskMonitorWidgetProps) 
                                             ref={mountPathRef}
                                             variant='caption'
                                             sx={{
-                                                fontSize: '0.6rem',
+                                                fontSize: '0.75rem',
                                                 color: 'rgba(255,255,255,0.7)',
                                                 overflow: 'hidden',
                                                 textOverflow: 'ellipsis',
@@ -230,7 +231,7 @@ export const DiskMonitorWidget = ({ config, editMode }: DiskMonitorWidgetProps) 
                                         ref={mountPathRef}
                                         variant='caption'
                                         sx={{
-                                            fontSize: '0.6rem',
+                                            fontSize: '0.75rem',
                                             color: 'rgba(255,255,255,0.7)',
                                             overflow: 'hidden',
                                             textOverflow: 'ellipsis',
@@ -247,7 +248,7 @@ export const DiskMonitorWidget = ({ config, editMode }: DiskMonitorWidgetProps) 
                     <Typography
                         variant='body2'
                         sx={{
-                            fontSize: '0.65rem',
+                            fontSize: '0.85rem',
                             fontWeight: 600,
                             color: 'white',
                             ml: 1
@@ -258,7 +259,7 @@ export const DiskMonitorWidget = ({ config, editMode }: DiskMonitorWidgetProps) 
                 </Box>
 
                 {/* Usage Bar */}
-                <Box sx={{ position: 'relative', height: 3, borderRadius: 2, overflow: 'hidden', mb: 0.3 }}>
+                <Box sx={{ position: 'relative', height: 6, borderRadius: 2, overflow: 'hidden', mb: 0.8 }}>
                     <Box
                         sx={{
                             position: 'absolute',
@@ -293,7 +294,7 @@ export const DiskMonitorWidget = ({ config, editMode }: DiskMonitorWidgetProps) 
                     <Typography
                         variant='caption'
                         sx={{
-                            fontSize: '0.65rem',
+                            fontSize: '0.8rem',
                             color: 'white',
                             flex: '0 1 auto',
                             overflow: 'hidden',
@@ -307,7 +308,7 @@ export const DiskMonitorWidget = ({ config, editMode }: DiskMonitorWidgetProps) 
                         variant='caption'
                         sx={{
                             color: 'white',
-                            fontSize: '0.65rem',
+                            fontSize: '0.8rem',
                             flex: '0 0 auto',
                             textAlign: 'right'
                         }}
@@ -404,21 +405,12 @@ export const DiskMonitorWidget = ({ config, editMode }: DiskMonitorWidgetProps) 
                         }}>
                             {gridDisks.map((disk, index) => {
                                 const getGridSize = () => {
-                                    switch (layout) {
-                                    case '2x2': return 6; // 2 columns
-                                    case '2x4': return 6; // 2 columns
-                                    case '1x5': return 12; // 1 column
-                                    default: return 6;
-                                    }
+                                    return 12; // Always force 1 column (vertical)
                                 };
 
                                 // Determine alignment based on position
                                 const getAlignment = () => {
-                                    if (layout === '1x5') return 'flex-start'; // All left aligned for single column
-
-                                    // For 2-column layouts (2x2, 2x4)
-                                    const isLeftColumn = index % 2 === 0;
-                                    return isLeftColumn ? 'flex-start' : 'flex-end';
+                                    return 'stretch'; // Always stretch to fill container
                                 };
 
                                 // Find the disk configuration

@@ -434,6 +434,12 @@ export const AddEditForm = ({ handleClose, existingItem, onSubmit }: Props) => {
             } else if (data.widgetType === ITEM_TYPE.GROUP_WIDGET) {
                 // Group widget configuration
                 config = await createWidgetConfig(ITEM_TYPE.GROUP_WIDGET, data, existingItem, formContext);
+            } else if (data.widgetType === ITEM_TYPE.POWER_MONITOR_WIDGET) {
+                // Power Monitor widget configuration
+                config = await createWidgetConfig(ITEM_TYPE.POWER_MONITOR_WIDGET, data, existingItem, formContext);
+            } else if (data.widgetType === ITEM_TYPE.HTTP_CONTROL_WIDGET) {
+                // HTTP Control widget configuration
+                config = await createWidgetConfig(ITEM_TYPE.HTTP_CONTROL_WIDGET, data, existingItem, formContext);
             } else if (data.widgetType === ITEM_TYPE.DUAL_WIDGET) {
                 // Check if DualWidgetConfig component has already built the config
                 const existingConfig = (formContext as any).getValues('config');

@@ -9,6 +9,7 @@ import { errorHandler } from './src/middleware/error-handler';
 import { authLimiter, generalLimiter } from './src/middleware/rate-limiter';
 import routes from './src/routes';
 import { BackupService } from './src/utils/backup.service';
+import { DeviceWebSocketService } from './src/services/device-websocket.service';
 
 dotenv.config();
 
@@ -55,8 +56,16 @@ if (process.env.NODE_ENV === 'production') {
 app.use(errorHandler);
 
 // Start Server
-app.listen(PORT, '0.0.0.0', async () => {
+const server = app.listen(PORT, '0.0.0.0', async () => {
     console.log(`Server running on port ${PORT}, accessible via LAN`);
+
+    // Initialize Device WebSocket Service
+    try {
+        const wsService = DeviceWebSocketService.getInstance();
+        wsService.initialize(server);
+    } catch (error) {
+        console.error('Failed to initialize WebSocket service:', error);
+    }
 
     // Initialize backup service
     try {

@@ -80,6 +80,36 @@ export type FormValues = {
     displayName?: string;
     defaultNoteFontSize?: string;
 
+    // Power Monitor widget
+    power_apiUrl?: string;
+    power_apiToken?: string;
+    power_isCustomApi?: boolean;
+    power_pathPower?: string;
+    power_pathVoltage?: string;
+    power_pathCurrent?: string;
+    power_pathEnergyTotal?: string;
+    power_pathEnergyToday?: string;
+
+    // HTTP / WebSocket Control widget
+    control_deviceName?: string;
+    control_channels?: Array<{
+        name: string;
+        key: string;
+        allowTimer?: boolean;
+    }>;
+    control_devices?: Array<{
+        label: string;
+        apiUrl: string;
+        apiToken?: string;
+        statusPath: string;
+        onValue: string;
+        postUrl: string;
+        payloadOn: string;
+        payloadOff: string;
+        timerStatusPath?: string;
+        payloadTimer?: string;
+    }>;
+
     // Torrent client widget
     torrentClient?: string;
     torrentUrl?: string;

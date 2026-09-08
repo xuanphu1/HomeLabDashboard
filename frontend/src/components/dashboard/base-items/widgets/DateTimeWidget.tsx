@@ -103,13 +103,9 @@ export const DateTimeWidget = ({ config }: DateTimeWidgetProps) => {
                 mb: 0,
                 fontSize: '0.8rem',
                 color: 'rgba(255, 255, 255, 0.8)',
-                position: 'absolute',
-                top: isMobile ? 2.5 : 0,
-                left: 0,
-                right: 0,
                 zIndex: 1,
                 fontWeight: 'medium',
-                padding: '4px 0'
+                padding: '12px 0 0 0'
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
                     <BsGeoAltFill style={{ marginRight: '2px', fontSize: '0.8rem' }} />
@@ -235,7 +231,7 @@ export const DateTimeWidget = ({ config }: DateTimeWidgetProps) => {
     };
 
     return (
-        <CardContent sx={{ position: 'relative', height: '100%', width: '100%', padding: '0 !important' }}>
+        <CardContent sx={{ position: 'relative', height: '100%', width: '100%', padding: '0 !important', display: 'flex', flexDirection: 'column' }}>
             <Box sx={{
                 position: 'absolute',
                 top: 0, left: 0, right: 0, bottom: 0,
@@ -257,7 +253,7 @@ export const DateTimeWidget = ({ config }: DateTimeWidgetProps) => {
             }} />
             
             {renderLocationName()}
-            <Box height={'100%'} display="flex" flexDirection="column" justifyContent="center" alignItems="center" mt={locationName ? 2 : 0} position="relative" zIndex={1}>
+            <Box flexGrow={1} display="flex" flexDirection="column" justifyContent="center" alignItems="center" position="relative" zIndex={1}>
                 <Box display="flex" alignItems="baseline" justifyContent="center" sx={{ textShadow: '0 0 20px rgba(100, 200, 255, 0.6)' }}>
                     <Typography sx={{ fontSize: { xs: '4rem', sm: '5.5rem', md: '7rem' }, fontWeight: 300, lineHeight: 1, letterSpacing: '-0.02em', color: '#ffffff' }}>
                         {getTimeParts().time}

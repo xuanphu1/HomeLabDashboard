@@ -3,6 +3,8 @@ export enum ITEM_TYPE {
     DATE_TIME_WIDGET = 'date-time-widget',
     SYSTEM_MONITOR_WIDGET = 'system-monitor-widget',
     DISK_MONITOR_WIDGET = 'disk-monitor-widget',
+    POWER_MONITOR_WIDGET = 'power-monitor-widget',
+    HTTP_CONTROL_WIDGET = 'http-control-widget',
     DOWNLOAD_CLIENT = 'download-client',
     TORRENT_CLIENT = 'torrent-client', // Legacy support - maps to DOWNLOAD_CLIENT
     PIHOLE_WIDGET = 'pihole-widget',

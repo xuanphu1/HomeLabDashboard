@@ -1,5 +1,5 @@
 import CloseIcon from '@mui/icons-material/Close';
-import { Box, Button, FormControlLabel, Radio, RadioGroup, Tab, Tabs, Tooltip, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Button, FormControlLabel, Radio, RadioGroup, Tab, Tabs, Tooltip, Typography, useMediaQuery, useTheme, IconButton } from '@mui/material';
 import React, { SyntheticEvent, useEffect, useMemo, useState } from 'react';
 import { CheckboxElement, FormContainer, SelectElement, TextFieldElement, useForm } from 'react-hook-form-mui';
 import { FaCog } from 'react-icons/fa';
@@ -719,7 +719,7 @@ export const SettingsForm = () => {
             <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Typography variant='h4' sx={{ p: 2 }}>Settings</Typography>
-                    <Box sx={{ p: 2 }}>
+                    <Box sx={{ p: 2, display: 'flex', alignItems: 'center' }}>
                         <Button
                             variant='contained'
                             type='submit'
@@ -732,6 +732,11 @@ export const SettingsForm = () => {
                         >
                             Save Changes
                         </Button>
+                        <Tooltip title="Close">
+                            <IconButton onClick={() => navigate('/')} sx={{ ml: 2, color: 'white' }}>
+                                <CloseIcon />
+                            </IconButton>
+                        </Tooltip>
                     </Box>
                 </Box>
                 <Box sx={{

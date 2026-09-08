@@ -2,7 +2,7 @@ import './theme/App.css';
 import { GlobalStyles } from '@mui/material';
 import { Box, Paper } from '@mui/material';
 import { useEffect } from 'react';
-import { Route, Routes, useNavigate } from 'react-router-dom';
+import { Route, Routes, useNavigate, useLocation } from 'react-router-dom';
 
 import { SetupForm } from './components/forms/SetupForm';
 import { GlobalCustomScrollbar } from './components/GlobalCustomScrollbar';
@@ -47,6 +47,7 @@ export const App = () => {
     } = useAppContext();
 
     const navigate = useNavigate();
+    const location = useLocation();
     const isMobilePointer = useMobilePointer();
 
     // Check if setup is complete based on the config
@@ -175,11 +176,11 @@ export const App = () => {
                 <Route element={<WithNav />}>
                     <Route path='/' element={isFirstTimeSetup && !setupComplete ? <SetupPage /> : <DashboardPage />}/>
                     <Route path='/:pageName' element={isFirstTimeSetup && !setupComplete ? <SetupPage /> : <DashboardPage />}/>
-                    <Route path='/settings' element={<SettingsPage />}/>
                     <Route path='/login' element={<LoginPage />}/>
                     <Route path='/signup' element={<LoginPage />}/>
                 </Route>
             </Routes>
+            {location.pathname === '/settings' && <SettingsPage />}
         </>
     );
 };

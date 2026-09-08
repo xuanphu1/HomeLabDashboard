@@ -16,3 +16,4 @@ export { PlaceholderConfig } from './PlaceholderConfig';
 export { QueueManagementWidgetConfig } from './QueueManagementWidgetConfig';
 export { RadarrWidgetConfig } from './RadarrWidgetConfig';
 export { SonarrWidgetConfig } from './SonarrWidgetConfig';
+export { PowerMonitorConfig } from './PowerMonitorConfig';

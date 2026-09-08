@@ -17,7 +17,9 @@ import {
     FaStickyNote,
     FaTh,
     FaTv,
-    FaVideo
+    FaVideo,
+    FaBolt,
+    FaSlidersH
 } from 'react-icons/fa';
 import { PiSquareSplitVerticalFill } from 'react-icons/pi';
 
@@ -62,6 +64,12 @@ export const WIDGET_OPTIONS = [
         description: 'Group multiple shortcuts together in a container'
     },
     {
+        id: ITEM_TYPE.HTTP_CONTROL_WIDGET,
+        label: 'HTTP Control',
+        icon: FaSlidersH,
+        description: 'Smart control widget with toggle and timer via HTTP'
+    },
+    {
         id: ITEM_TYPE.MEDIA_REQUEST_MANAGER_WIDGET,
         label: 'Media Request Manager',
         icon: FaFilm,
@@ -84,6 +92,12 @@ export const WIDGET_OPTIONS = [
         label: 'Pi-hole',
         icon: FaShieldAlt,
         description: 'Monitor Pi-hole DNS blocking statistics'
+    },
+    {
+        id: ITEM_TYPE.POWER_MONITOR_WIDGET,
+        label: 'Power Monitor',
+        icon: FaBolt,
+        description: 'Monitor power, voltage, current and energy consumption'
     },
     {
         id: ITEM_TYPE.RADARR_WIDGET,

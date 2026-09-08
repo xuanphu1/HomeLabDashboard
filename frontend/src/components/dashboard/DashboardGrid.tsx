@@ -44,6 +44,8 @@ import { SortableSonarr } from './sortable-items/widgets/SortableSonarr';
 import { SortableSystemMonitorWidget } from './sortable-items/widgets/SortableSystemMonitor';
 import { SortableTransmission } from './sortable-items/widgets/SortableTransmission';
 import { SortableWeatherWidget } from './sortable-items/widgets/SortableWeather';
+import { SortablePowerMonitorWidget } from './sortable-items/widgets/SortablePowerMonitorWidget';
+import { SortableHttpControlWidget } from './sortable-items/widgets/SortableHttpControlWidget';
 import { theme } from '../../theme/theme';
 
 // Custom event helper function
@@ -766,6 +768,25 @@ export const DashboardGrid: React.FC = () => {
                 id={item.id}
                 editMode={editMode}
                 config={item.config}
+                onDelete={() => handleDelete(item.id)}
+                onEdit={() => handleEdit(item)}
+                onDuplicate={() => handleDuplicate(item)}
+            />;
+        case ITEM_TYPE.POWER_MONITOR_WIDGET:
+            return <SortablePowerMonitorWidget
+                key={item.id}
+                id={item.id}
+                editMode={editMode}
+                config={item.config}
+                onDelete={() => handleDelete(item.id)}
+                onEdit={() => handleEdit(item)}
+                onDuplicate={() => handleDuplicate(item)}
+            />;
+        case ITEM_TYPE.HTTP_CONTROL_WIDGET:
+            return <SortableHttpControlWidget
+                key={item.id}
+                item={item}
+                editMode={editMode}
                 onDelete={() => handleDelete(item.id)}
                 onEdit={() => handleEdit(item)}
                 onDuplicate={() => handleDuplicate(item)}

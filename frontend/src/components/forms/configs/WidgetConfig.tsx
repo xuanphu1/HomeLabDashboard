@@ -14,6 +14,8 @@ import { RadarrWidgetConfig } from './RadarrWidgetConfig';
 import { SonarrWidgetConfig } from './SonarrWidgetConfig';
 import { SystemMonitorWidgetConfig } from './SystemMonitorWidgetConfig';
 import { WeatherWidgetConfig } from './WeatherWidgetConfig';
+import { PowerMonitorConfig } from './PowerMonitorConfig';
+import { HttpControlConfig } from './HttpControlConfig';
 import { DashboardItem, ITEM_TYPE } from '../../../types';
 import { FormValues } from '../AddEditForm/types';
 
@@ -55,6 +57,10 @@ export const WidgetConfig = ({ formContext, widgetType, existingItem }: WidgetCo
         return <SonarrWidgetConfig formContext={formContext} />;
     case ITEM_TYPE.RADARR_WIDGET:
         return <RadarrWidgetConfig formContext={formContext} />;
+    case ITEM_TYPE.POWER_MONITOR_WIDGET:
+        return <PowerMonitorConfig />;
+    case ITEM_TYPE.HTTP_CONTROL_WIDGET:
+        return <HttpControlConfig />;
     default:
         return null;
     }

@@ -484,6 +484,25 @@ export const createWidgetConfig = async (
             displayName: data.displayName || 'Notes',
             defaultNoteFontSize: data.defaultNoteFontSize || '16px'
         };
+    } else if (widgetType === ITEM_TYPE.POWER_MONITOR_WIDGET) {
+        return {
+            showLabel: data.showLabel !== undefined ? data.showLabel : true,
+            apiUrl: data.power_apiUrl || '',
+            apiToken: data.power_apiToken || '',
+            isCustomApi: data.power_isCustomApi || false,
+            pathPower: data.power_pathPower || 'StatusSNS.ENERGY.Power',
+            pathVoltage: data.power_pathVoltage || 'StatusSNS.ENERGY.Voltage',
+            pathCurrent: data.power_pathCurrent || 'StatusSNS.ENERGY.Current',
+            pathEnergyTotal: data.power_pathEnergyTotal || 'StatusSNS.ENERGY.Total',
+            pathEnergyToday: data.power_pathEnergyToday || 'StatusSNS.ENERGY.Today'
+        };
+    } else if (widgetType === ITEM_TYPE.HTTP_CONTROL_WIDGET) {
+        return {
+            showLabel: data.showLabel !== undefined ? data.showLabel : true,
+            deviceName: data.control_deviceName || '',
+            channels: data.control_channels || [],
+            devices: data.control_devices || []
+        };
     }
 
     return {};

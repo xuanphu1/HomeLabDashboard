@@ -26,6 +26,8 @@ export const useExistingItem = ({ existingItem, formContext, setCustomIconFile }
                                existingItem?.type === ITEM_TYPE.NOTES_WIDGET ||
                                existingItem?.type === ITEM_TYPE.SONARR_WIDGET ||
                                existingItem?.type === ITEM_TYPE.RADARR_WIDGET ||
+                               existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ||
+                               existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET ||
                                existingItem?.type === ITEM_TYPE.DUAL_WIDGET ||
                                existingItem?.type === ITEM_TYPE.GROUP_WIDGET
             ? 'widget'
@@ -53,7 +55,9 @@ export const useExistingItem = ({ existingItem, formContext, setCustomIconFile }
                                   existingItem?.type === ITEM_TYPE.MEDIA_REQUEST_MANAGER_WIDGET ||
                                   existingItem?.type === ITEM_TYPE.NOTES_WIDGET ||
                                   existingItem?.type === ITEM_TYPE.SONARR_WIDGET ||
-                                  existingItem?.type === ITEM_TYPE.RADARR_WIDGET
+                                  existingItem?.type === ITEM_TYPE.RADARR_WIDGET ||
+                                  existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ||
+                                  existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET
             ? (existingItem?.type === ITEM_TYPE.TORRENT_CLIENT ? ITEM_TYPE.DOWNLOAD_CLIENT : existingItem?.type)
             : existingItem?.type === ITEM_TYPE.DUAL_WIDGET ||
                                     existingItem?.type === ITEM_TYPE.GROUP_WIDGET
@@ -68,7 +72,9 @@ export const useExistingItem = ({ existingItem, formContext, setCustomIconFile }
                                   existingItem?.type === ITEM_TYPE.MEDIA_REQUEST_MANAGER_WIDGET ||
                                   existingItem?.type === ITEM_TYPE.NOTES_WIDGET ||
                                   existingItem?.type === ITEM_TYPE.SONARR_WIDGET ||
-                                  existingItem?.type === ITEM_TYPE.RADARR_WIDGET)
+                                  existingItem?.type === ITEM_TYPE.RADARR_WIDGET ||
+                                  existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ||
+                                  existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET)
             ? (existingItem?.config?.showLabel !== undefined ? existingItem.config.showLabel : true)
             : (existingItem?.showLabel !== undefined ? existingItem.showLabel : false);
 
@@ -211,6 +217,21 @@ export const useExistingItem = ({ existingItem, formContext, setCustomIconFile }
             // Notes widget values
             displayName: existingItem?.type === ITEM_TYPE.NOTES_WIDGET ? (existingItem?.config?.displayName || 'Notes') : 'Notes',
             defaultNoteFontSize: existingItem?.type === ITEM_TYPE.NOTES_WIDGET ? (existingItem?.config?.defaultNoteFontSize || '16px') : '16px',
+
+            // Power monitor values
+            power_apiUrl: existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ? (existingItem?.config?.apiUrl || '') : '',
+            power_apiToken: existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ? (existingItem?.config?.apiToken || '') : '',
+            power_isCustomApi: existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ? (existingItem?.config?.isCustomApi || false) : false,
+            power_pathPower: existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ? (existingItem?.config?.pathPower || 'StatusSNS.ENERGY.Power') : 'StatusSNS.ENERGY.Power',
+            power_pathVoltage: existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ? (existingItem?.config?.pathVoltage || 'StatusSNS.ENERGY.Voltage') : 'StatusSNS.ENERGY.Voltage',
+            power_pathCurrent: existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ? (existingItem?.config?.pathCurrent || 'StatusSNS.ENERGY.Current') : 'StatusSNS.ENERGY.Current',
+            power_pathEnergyTotal: existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ? (existingItem?.config?.pathEnergyTotal || 'StatusSNS.ENERGY.Total') : 'StatusSNS.ENERGY.Total',
+            power_pathEnergyToday: existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ? (existingItem?.config?.pathEnergyToday || 'StatusSNS.ENERGY.Today') : 'StatusSNS.ENERGY.Today',
+
+            // HTTP / WebSocket Control widget
+            control_deviceName: existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET ? (existingItem?.config?.deviceName || '') : '',
+            control_channels: existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET ? (existingItem?.config?.channels || []) : [],
+            control_devices: existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET ? (existingItem?.config?.devices || []) : [],
 
             location: location,
             gauge1: systemMonitorGauges[0] || 'cpu',
