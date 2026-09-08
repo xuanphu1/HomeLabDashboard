@@ -110,6 +110,13 @@ export type FormValues = {
         payloadTimer?: string;
     }>;
 
+    // Web View widget
+    webview_url?: string;
+    webview_title?: string;
+    webview_height?: number | string;
+    webview_scale?: number;
+    webview_allowInteractive?: boolean;
+
     // Torrent client widget
     torrentClient?: string;
     torrentUrl?: string;

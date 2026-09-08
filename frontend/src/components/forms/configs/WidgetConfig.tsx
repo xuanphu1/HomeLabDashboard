@@ -16,6 +16,7 @@ import { SystemMonitorWidgetConfig } from './SystemMonitorWidgetConfig';
 import { WeatherWidgetConfig } from './WeatherWidgetConfig';
 import { PowerMonitorConfig } from './PowerMonitorConfig';
 import { HttpControlConfig } from './HttpControlConfig';
+import { WebViewConfig } from './WebViewConfig';
 import { DashboardItem, ITEM_TYPE } from '../../../types';
 import { FormValues } from '../AddEditForm/types';
 
@@ -61,6 +62,8 @@ export const WidgetConfig = ({ formContext, widgetType, existingItem }: WidgetCo
         return <PowerMonitorConfig />;
     case ITEM_TYPE.HTTP_CONTROL_WIDGET:
         return <HttpControlConfig />;
+    case ITEM_TYPE.WEB_VIEW_WIDGET:
+        return <WebViewConfig />;
     default:
         return null;
     }

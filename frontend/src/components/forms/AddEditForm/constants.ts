@@ -19,7 +19,8 @@ import {
     FaTv,
     FaVideo,
     FaBolt,
-    FaSlidersH
+    FaSlidersH,
+    FaGlobe
 } from 'react-icons/fa';
 import { PiSquareSplitVerticalFill } from 'react-icons/pi';
 
@@ -68,6 +69,12 @@ export const WIDGET_OPTIONS = [
         label: 'HTTP Control',
         icon: FaSlidersH,
         description: 'Smart control widget with toggle and timer via HTTP'
+    },
+    {
+        id: ITEM_TYPE.WEB_VIEW_WIDGET,
+        label: 'Web View',
+        icon: FaGlobe,
+        description: 'Nhúng trang web và mở trực tiếp trong tab mới khi ấn vào'
     },
     {
         id: ITEM_TYPE.MEDIA_REQUEST_MANAGER_WIDGET,

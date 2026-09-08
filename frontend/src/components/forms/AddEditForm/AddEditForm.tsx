@@ -440,6 +440,9 @@ export const AddEditForm = ({ handleClose, existingItem, onSubmit }: Props) => {
             } else if (data.widgetType === ITEM_TYPE.HTTP_CONTROL_WIDGET) {
                 // HTTP Control widget configuration
                 config = await createWidgetConfig(ITEM_TYPE.HTTP_CONTROL_WIDGET, data, existingItem, formContext);
+            } else if (data.widgetType === ITEM_TYPE.WEB_VIEW_WIDGET) {
+                // Web View widget configuration
+                config = await createWidgetConfig(ITEM_TYPE.WEB_VIEW_WIDGET, data, existingItem, formContext);
             } else if (data.widgetType === ITEM_TYPE.DUAL_WIDGET) {
                 // Check if DualWidgetConfig component has already built the config
                 const existingConfig = (formContext as any).getValues('config');
@@ -601,7 +604,7 @@ export const AddEditForm = ({ handleClose, existingItem, onSubmit }: Props) => {
             }
         }
 
-        // Generate label for DOWNLOAD_CLIENT widgets if not provided
+        // Generate label for widgets if not provided or if generic Item X
         let itemLabel = data.shortcutName || '';
         if (actualItemType === ITEM_TYPE.DOWNLOAD_CLIENT && !itemLabel) {
             const clientType = data.torrentClientType || DOWNLOAD_CLIENT_TYPE.QBITTORRENT;
@@ -610,6 +613,10 @@ export const AddEditForm = ({ handleClose, existingItem, onSubmit }: Props) => {
                     : clientType === DOWNLOAD_CLIENT_TYPE.SABNZBD ? 'SABnzbd'
                         : 'qBittorrent';
             itemLabel = `${clientName} Client`;
+        } else if (actualItemType === ITEM_TYPE.HTTP_CONTROL_WIDGET) {
+            if (data.control_deviceName && (!itemLabel || itemLabel.startsWith('Item '))) {
+                itemLabel = data.control_deviceName;
+            }
         }
 
         const updatedItem: NewItem = {
@@ -779,7 +786,9 @@ export const AddEditForm = ({ handleClose, existingItem, onSubmit }: Props) => {
                                         </Button>
 
                                         <Typography variant='h6' sx={{
-                                            color: 'text.primary',
+                                            color: '#ffffff',
+                                            fontWeight: 600,
+                                            fontSize: '1.25rem',
                                             position: { xs: 'static', sm: 'absolute' },
                                             left: { xs: 'auto', sm: '50%' },
                                             transform: { xs: 'none', sm: 'translateX(-50%)' },

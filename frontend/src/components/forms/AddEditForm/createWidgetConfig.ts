@@ -503,6 +503,15 @@ export const createWidgetConfig = async (
             channels: data.control_channels || [],
             devices: data.control_devices || []
         };
+    } else if (widgetType === ITEM_TYPE.WEB_VIEW_WIDGET) {
+        return {
+            showLabel: data.showLabel !== undefined ? data.showLabel : true,
+            url: data.webview_url || '',
+            title: data.webview_title || '',
+            height: Number(data.webview_height) || 300,
+            scale: data.webview_scale !== undefined ? Number(data.webview_scale) : 0.5,
+            allowInteractive: data.webview_allowInteractive || false
+        };
     }
 
     return {};

@@ -28,6 +28,7 @@ export const useExistingItem = ({ existingItem, formContext, setCustomIconFile }
                                existingItem?.type === ITEM_TYPE.RADARR_WIDGET ||
                                existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ||
                                existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET ||
+                               existingItem?.type === ITEM_TYPE.WEB_VIEW_WIDGET ||
                                existingItem?.type === ITEM_TYPE.DUAL_WIDGET ||
                                existingItem?.type === ITEM_TYPE.GROUP_WIDGET
             ? 'widget'
@@ -57,7 +58,8 @@ export const useExistingItem = ({ existingItem, formContext, setCustomIconFile }
                                   existingItem?.type === ITEM_TYPE.SONARR_WIDGET ||
                                   existingItem?.type === ITEM_TYPE.RADARR_WIDGET ||
                                   existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ||
-                                  existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET
+                                  existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET ||
+                                  existingItem?.type === ITEM_TYPE.WEB_VIEW_WIDGET
             ? (existingItem?.type === ITEM_TYPE.TORRENT_CLIENT ? ITEM_TYPE.DOWNLOAD_CLIENT : existingItem?.type)
             : existingItem?.type === ITEM_TYPE.DUAL_WIDGET ||
                                     existingItem?.type === ITEM_TYPE.GROUP_WIDGET
@@ -74,7 +76,8 @@ export const useExistingItem = ({ existingItem, formContext, setCustomIconFile }
                                   existingItem?.type === ITEM_TYPE.SONARR_WIDGET ||
                                   existingItem?.type === ITEM_TYPE.RADARR_WIDGET ||
                                   existingItem?.type === ITEM_TYPE.POWER_MONITOR_WIDGET ||
-                                  existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET)
+                                  existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET ||
+                                  existingItem?.type === ITEM_TYPE.WEB_VIEW_WIDGET)
             ? (existingItem?.config?.showLabel !== undefined ? existingItem.config.showLabel : true)
             : (existingItem?.showLabel !== undefined ? existingItem.showLabel : false);
 
@@ -134,8 +137,12 @@ export const useExistingItem = ({ existingItem, formContext, setCustomIconFile }
         }
 
         // Reset the form with the existing item data
+        const initialShortcutName = (existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET && existingItem?.config?.deviceName && (!existingItem?.label || existingItem?.label.startsWith('Item ')))
+            ? existingItem.config.deviceName
+            : (existingItem?.label || '');
+
         formContext.reset({
-            shortcutName: existingItem?.label || '',
+            shortcutName: initialShortcutName,
             pageName: existingItem?.type === ITEM_TYPE.PAGE ? existingItem?.label || '' : '',
             itemType: initialItemType,
             url: existingItem?.url || '',
@@ -232,6 +239,13 @@ export const useExistingItem = ({ existingItem, formContext, setCustomIconFile }
             control_deviceName: existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET ? (existingItem?.config?.deviceName || '') : '',
             control_channels: existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET ? (existingItem?.config?.channels || []) : [],
             control_devices: existingItem?.type === ITEM_TYPE.HTTP_CONTROL_WIDGET ? (existingItem?.config?.devices || []) : [],
+
+            // Web View widget
+            webview_url: existingItem?.type === ITEM_TYPE.WEB_VIEW_WIDGET ? (existingItem?.config?.url || existingItem?.url || '') : '',
+            webview_title: existingItem?.type === ITEM_TYPE.WEB_VIEW_WIDGET ? (existingItem?.config?.title || existingItem?.label || '') : '',
+            webview_height: existingItem?.type === ITEM_TYPE.WEB_VIEW_WIDGET ? (existingItem?.config?.height || 300) : 300,
+            webview_scale: existingItem?.type === ITEM_TYPE.WEB_VIEW_WIDGET ? (existingItem?.config?.scale !== undefined ? existingItem.config.scale : 0.5) : 0.5,
+            webview_allowInteractive: existingItem?.type === ITEM_TYPE.WEB_VIEW_WIDGET ? (existingItem?.config?.allowInteractive || false) : false,
 
             location: location,
             gauge1: systemMonitorGauges[0] || 'cpu',

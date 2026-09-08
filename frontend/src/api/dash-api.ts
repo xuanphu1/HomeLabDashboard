@@ -737,6 +737,54 @@ export class DashApi {
         }
     }
 
+    public static async cancelWsDeviceTimer(deviceId: string, channel: string): Promise<boolean> {
+        try {
+            const res = await axios.post(`${BACKEND_URL}/api/ws-devices/timer/cancel`, {
+                deviceId,
+                channel
+            }, {
+                withCredentials: true,
+                timeout: 5000
+            });
+            return res.status === 200;
+        } catch (error) {
+            console.error(`Failed to cancel WS timer for ${deviceId}/${channel}:`, error);
+            return false;
+        }
+    }
+
+    public static async setWsDeviceSchedule(deviceId: string, channel: string, startTime: string, endTime: string): Promise<boolean> {
+        try {
+            const res = await axios.post(`${BACKEND_URL}/api/ws-devices/schedule`, {
+                deviceId,
+                channel,
+                startTime,
+                endTime
+            }, {
+                withCredentials: true,
+                timeout: 5000
+            });
+            return res.status === 200;
+        } catch (error) {
+            console.error(`Failed to set WS schedule for ${deviceId}/${channel}:`, error);
+            return false;
+        }
+    }
+
+    public static async cancelWsDeviceSchedule(deviceId: string, channel: string): Promise<boolean> {
+        try {
+            const res = await axios.delete(`${BACKEND_URL}/api/ws-devices/schedule`, {
+                data: { deviceId, channel },
+                withCredentials: true,
+                timeout: 5000
+            });
+            return res.status === 200;
+        } catch (error) {
+            console.error(`Failed to cancel WS schedule for ${deviceId}/${channel}:`, error);
+            return false;
+        }
+    }
+
     public static async uploadBackgroundImage(file: File): Promise<UploadImageResponse | null> {
         try {
             const formData = new FormData();

@@ -11,7 +11,7 @@ wsDevicesRouter.get('/list', (_req: Request, res: Response): void => {
 
 // Get specific device status
 wsDevicesRouter.get('/:deviceId', (req: Request, res: Response): void => {
-    const { deviceId } = req.params;
+    const deviceId = req.params.deviceId as string;
     const wsService = DeviceWebSocketService.getInstance();
     const device = wsService.getDevice(deviceId);
 
@@ -62,3 +62,54 @@ wsDevicesRouter.post('/timer', (req: Request, res: Response): void => {
 
     res.json({ message: 'Timer set successfully', deviceId, channel, minutes });
 });
+
+// Cancel timer on device channel
+wsDevicesRouter.post('/timer/cancel', (req: Request, res: Response): void => {
+    const { deviceId, channel } = req.body;
+
+    if (!deviceId || !channel) {
+        res.status(400).json({ message: 'deviceId and channel are required' });
+        return;
+    }
+
+    const wsService = DeviceWebSocketService.getInstance();
+    const success = wsService.cancelTimer(deviceId, channel);
+
+    if (!success) {
+        res.status(503).json({ message: `Device ${deviceId} is currently OFFLINE or unreachable` });
+        return;
+    }
+
+    res.json({ message: 'Timer canceled successfully', deviceId, channel });
+});
+
+// Set schedule on device channel (Time range: e.g. 08:00 - 18:00)
+wsDevicesRouter.post('/schedule', (req: Request, res: Response): void => {
+    const { deviceId, channel, startTime, endTime } = req.body;
+
+    if (!deviceId || !channel || !startTime || !endTime) {
+        res.status(400).json({ message: 'deviceId, channel, startTime, and endTime are required' });
+        return;
+    }
+
+    const wsService = DeviceWebSocketService.getInstance();
+    wsService.setSchedule(deviceId, channel, startTime, endTime);
+
+    res.json({ message: 'Schedule set successfully', deviceId, channel, startTime, endTime });
+});
+
+// Cancel schedule on device channel
+wsDevicesRouter.delete('/schedule', (req: Request, res: Response): void => {
+    const { deviceId, channel } = req.body;
+
+    if (!deviceId || !channel) {
+        res.status(400).json({ message: 'deviceId and channel are required' });
+        return;
+    }
+
+    const wsService = DeviceWebSocketService.getInstance();
+    wsService.cancelSchedule(deviceId, channel);
+
+    res.json({ message: 'Schedule canceled successfully', deviceId, channel });
+});
+

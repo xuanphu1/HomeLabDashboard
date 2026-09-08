@@ -17,3 +17,4 @@ export { QueueManagementWidgetConfig } from './QueueManagementWidgetConfig';
 export { RadarrWidgetConfig } from './RadarrWidgetConfig';
 export { SonarrWidgetConfig } from './SonarrWidgetConfig';
 export { PowerMonitorConfig } from './PowerMonitorConfig';
+export { WebViewConfig } from './WebViewConfig';

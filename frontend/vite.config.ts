@@ -17,7 +17,13 @@ export default defineConfig({
     plugins: [react()],
     server: {
         port: 2022,
-        host: '0.0.0.0' // Allow access from network
+        host: '0.0.0.0', // Allow access from network
+        proxy: {
+            '/ws/devices': {
+                target: 'http://localhost:5000',
+                ws: true
+            }
+        }
     },
     define: {
         // Expose the root version to the frontend code

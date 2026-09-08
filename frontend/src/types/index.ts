@@ -5,6 +5,7 @@ export enum ITEM_TYPE {
     DISK_MONITOR_WIDGET = 'disk-monitor-widget',
     POWER_MONITOR_WIDGET = 'power-monitor-widget',
     HTTP_CONTROL_WIDGET = 'http-control-widget',
+    WEB_VIEW_WIDGET = 'web-view-widget',
     DOWNLOAD_CLIENT = 'download-client',
     TORRENT_CLIENT = 'torrent-client', // Legacy support - maps to DOWNLOAD_CLIENT
     PIHOLE_WIDGET = 'pihole-widget',
